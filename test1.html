@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山行者 PeakTrail | 探索台灣最美的稜線與雲海</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        earth: {
+                            100: '#f5f2eb',
+                            200: '#e6dfd3',
+                            600: '#8c7a6b',
+                            800: '#4a3f35',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.65) 0%, rgba(15, 23, 42, 0.85) 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-forest-700 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-slate-900/90 backdrop-blur-md text-white border-b border-slate-800" id="main-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-forest-700 flex items-center justify-center text-white text-xl shadow-lg group-hover:bg-forest-500 transition-colors">
+                        <i class="fa-solid fa-mountain"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-xl tracking-wider text-white">山行者 <span class="text-forest-500">PeakTrail</span></span>
+                        <span class="text-[10px] text-slate-400 tracking-widest uppercase">Outdoor Expedition</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-forest-500 transition-colors">品牌特色</a>
+                    <a href="#itineraries" class="hover:text-forest-500 transition-colors">精選行程</a>
+                    <a href="#gear" class="hover:text-forest-500 transition-colors">裝備指南</a>
+                    <a href="#faq" class="hover:text-forest-500 transition-colors">常見問題</a>
+                    <a href="#booking" class="bg-forest-700 hover:bg-forest-800 text-white px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-emerald-900/40 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> 立即報名
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200">品牌特色</a>
+            <a href="#itineraries" class="mobile-link block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200">精選行程</a>
+            <a href="#gear" class="mobile-link block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200">裝備指南</a>
+            <a href="#faq" class="mobile-link block px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200">常見問題</a>
+            <a href="#booking" class="mobile-link block w-full text-center bg-forest-700 hover:bg-forest-800 text-white px-4 py-3 rounded-xl font-semibold">立即報名</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-slate-950">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=80" 
+                 alt="壯麗山景" 
+                 class="w-full h-full object-cover object-center scale-105 animate-pulse duration-[10000ms]"
+                 onerror="this.src='https://placehold.co/1920x1080/166534/ffffff?text=Mountain+View'">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center text-white py-20">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-700/40 border border-forest-500/40 text-forest-300 text-sm font-medium mb-6 backdrop-blur-md">
+                <i class="fa-solid fa-compass animate-spin text-forest-400" style="animation-duration: 8s;"></i> 2026 春夏高山行程開放報名中
+            </div>
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight mb-6 text-slate-100">
+                聽見山林的召喚<br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-200">踏尋雲海與稜線之巔</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                國家級認證高山嚮導全程帶領、豪華協作免背重裝、嚴選全台頂級健行路線。給自己一趟洗滌心靈的山海旅程。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#itineraries" class="w-full sm:w-auto px-8 py-4 bg-forest-700 hover:bg-forest-600 text-white rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-emerald-700/50 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-person-hiking"></i> 探索精選行程
+                </a>
+                <a href="#booking" class="w-full sm:w-auto px-8 py-4 bg-slate-800/80 hover:bg-slate-700 border border-slate-600 text-white rounded-2xl font-bold text-lg transition-all backdrop-blur-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check text-amber-400"></i> 線上即時預約
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 border-t border-slate-800/80 max-w-4xl mx-auto">
+                <div class="p-4 rounded-xl bg-slate-900/40 backdrop-blur-sm border border-slate-800">
+                    <div class="text-3xl font-extrabold text-emerald-400">10,000+</div>
+                    <div class="text-xs text-slate-400 mt-1">累積登頂人次</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 backdrop-blur-sm border border-slate-800">
+                    <div class="text-3xl font-extrabold text-emerald-400">100%</div>
+                    <div class="text-xs text-slate-400 mt-1">國家級持照嚮導</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 backdrop-blur-sm border border-slate-800">
+                    <div class="text-3xl font-extrabold text-emerald-400">4.9 ★</div>
+                    <div class="text-xs text-slate-400 mt-1">隊友滿意度好評</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/40 backdrop-blur-sm border border-slate-800">
+                    <div class="text-3xl font-extrabold text-emerald-400">1:6</div>
+                    <div class="text-xs text-slate-400 mt-1">黃金嚮導隊友比</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="about" class="py-24 bg-slate-900 text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-forest-500 font-bold tracking-widest text-sm uppercase">Why Choose Us</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">為什麼選擇「山行者」？</h2>
+                <p class="text-slate-400 mt-4 text-base">我們致力於提供最安全、舒適且深度的山林體驗，讓您心無旁鶩享受大自然的美好。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="bg-slate-800/60 rounded-3xl p-8 border border-slate-700/60 hover:border-forest-500 transition-all hover:shadow-2xl hover:shadow-forest-900/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-950 text-forest-400 border border-forest-800 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">專業資深高山嚮導</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        所有隊伍皆配備具有 WFR（野外急救員） certification 與國家高山嚮導證照的領隊，配備衛星通訊與緊急醫療裝備。
+                    </p>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="bg-slate-800/60 rounded-3xl p-8 border border-slate-700/60 hover:border-forest-500 transition-all hover:shadow-2xl hover:shadow-forest-900/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-950 text-forest-400 border border-forest-800 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">豪華山企協作包餐</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        高山行程提供免備睡袋、免背公裝公糧服務！山屋與營地提供熱騰騰的在地豐富野炊風味餐與溫暖早晚餐。
+                    </p>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="bg-slate-800/60 rounded-3xl p-8 border border-slate-700/60 hover:border-forest-500 transition-all hover:shadow-2xl hover:shadow-forest-900/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-950 text-forest-400 border border-forest-800 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">隨隊隨拍高質感紀錄</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        嚮導同時具備戶外攝影技能，為您捕捉登頂的感動瞬間、雲海與星空大片，行程結束提供高清相簿下載。
+                    </p>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div class="bg-slate-800/60 rounded-3xl p-8 border border-slate-700/60 hover:border-forest-500 transition-all hover:shadow-2xl hover:shadow-forest-900/30 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-950 text-forest-400 border border-forest-800 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">完善保險與風險管理</h3>
+                    <p class="text-slate-400 text-sm
